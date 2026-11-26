@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --border: #d1d5db;
+    --error: #dc2626;
+    --success: #16a34a;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { text-align: center; margin-bottom: 6px; font-size: 1.6rem; }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .field { margin-bottom: 18px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+  .hint { color: var(--muted); font-size: 0.8rem; margin-left: 6px; }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="password"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .radio-group { grid-template-columns: 1fr; } }
+  .radio-group label { display: flex; align-items: center; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+  .radio-group input { accent-color: var(--primary); }
+  .chk { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 4px; }
+  .chk label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chk input { width: auto; }
+  .actions { display: flex; gap: 12px; margin-top: 24px; }
+  button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+  }
+  button:hover { background: var(--primary-hover); }
+  button:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .err { color: var(--error); font-size: 0.9rem; margin-top: 6px; display: none; }
+  .ok {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: #f0fdf4;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+  }
+  .note { text-align: center; color: var(--muted); margin-top: 18px; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Student Registration</h1>
+    <p class="sub">Create a new student account</p>
+
+    <div class="card">
+      <form id="regForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" name="studentId" placeholder="e.g. STU2025001" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="field">
+          <label for="course">Course / Program</label>
+          <select id="course" name="course" required>
+            <option value="">Select course</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Business Informatics">Business Informatics</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="year">Year of Study</label>
+          <select id="year" name="year" required>
+            <option value="">Select year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+            <option value="5">5th Year</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="6" required>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm Password</label>
+          <input type="password" id="confirm" name="confirm" minlength="6" required>
+        </div>
+
+        <div class="field">
+          <label>Subjects of Interest</label>
+          <div class="chk">
+            <label><input type="checkbox" value="Web Development"> Web Development</label>
+            <label><input type="checkbox" value="Data Science"> Data Science</label>
+            <label><input type="checkbox" value="Cybersecurity"> Cybersecurity</label>
+            <label><input type="checkbox" value="Mobile Development"> Mobile Development</label>
+            <label><input type="checkbox" value="Cloud Computing"> Cloud Computing</label>
+          </div>
+        </div>
+
+        <div class="err" id="errorBox">Please fix the errors below.</div>
+        <div class="ok" id="successBox">
+          <p style="font-size:1.1rem; font-weight:700;">Registration submitted!</p>
+          <p>Thank you — your details have been received.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Register</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="note">This is a front-end registration page. Connect it to a backend (e.g. PHP/Python) to store records permanently.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const errorBox = document.getElementById('errorBox');
+    const successBox = document.getElementById('successBox');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      successBox.style.display = 'none';
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const studentId = document.getElementById('studentId').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const phone     = document.getElementById('phone').value.trim();
+      const dob       = document.getElementById('dob').value;
+      const course    = document.getElementById('course').value;
+      const year      = document.getElementById('year').value;
+      const gender    = document.querySelector('input[name="gender"]:checked');
+      const password  = document.getElementById('password').value;
+      const confirm   = document.getElementById('confirm').value;
+      const subjects  = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                             .map(cb => cb.value);
+
+      let valid = true;
+      if (!firstName || !lastName) { valid = false; errorBox.textContent = 'Please enter your first and last name.'; errorBox.style.display = 'block'; }
+      else if (!/^[A-Za-z\s'-]+$/.test(firstName) || !/^[A-Za-z\s'-]+$/.test(lastName)) {
+        valid = false; errorBox.textContent = 'Name may only contain letters, spaces, hyphens and apostrophes.'; errorBox.style.display = 'block';
+      }
+      if (!studentId) { valid = false; errorBox.textContent = 'Student ID is required.'; errorBox.style.display = 'block'; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { valid = false; errorBox.textContent = 'Please enter a valid email.'; errorBox.style.display = 'block'; }
+      if (phone && !/^[+\d][\d\s-]{7,18}$/.test(phone)) { valid = false; errorBox.textContent = 'Phone number looks invalid.'; errorBox.style.display = 'block'; }
+      if (!dob) { valid = false; errorBox.textContent = 'Date of birth is required.'; errorBox.style.display = 'block'; }
+      if (!course) { valid = false; errorBox.textContent = 'Please select a course.'; errorBox.style.display = 'block'; }
+      if (!year) { valid = false; errorBox.textContent = 'Please select your year of study.'; errorBox.style.display = 'block'; }
+      if (!gender) { valid = false; errorBox.textContent = 'Please select your gender.'; errorBox.style.display = 'block'; }
+      if (password !== confirm) { valid = false; errorBox.textContent = 'Passwords do not match.'; errorBox.style.display = 'block'; }
+      if (password.length < 6) { valid = false; errorBox.textContent = 'Password must be at least 6 characters.'; errorBox.style.display = 'block'; }
+
+      if (!valid) return;
+
+      const data = {
+        firstName, lastName, studentId, email, phone, dob,
+        course, year, gender: gender.value, subjects, password: password
+      };
+
+      // In production, replace this block with a real backend call, e.g.:
+      // fetch('/api/register', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) })
+      console.log('Registration payload:', JSON.stringify(data, null, 2));
+      successBox.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
