@@ -2,6 +2,11 @@
 
 A responsive, accessible student application form built as a standalone HTML page. It uses client-side validation and has no external dependencies.
 
+## Student details
+
+- **Name:** Kanoti Ogutu
+- **Registration number:** SCF/B/01-O6022/2025
+
 ## Run with XAMPP / Apache
 
 1. Start **Apache** in the XAMPP Control Panel.
