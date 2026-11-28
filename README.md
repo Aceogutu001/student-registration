@@ -7,6 +7,13 @@ A responsive, accessible student application form built as a standalone HTML pag
 - **Name:** Kanoti Ogutu
 - **Registration number:** SCF/B/01-O6022/2025
 
+## Project URLs
+
+- **Production website (GitHub Pages):** [https://aceogutu001.github.io/student-registration/](https://aceogutu001.github.io/student-registration/)
+- **GitHub source repository:** [https://github.com/Aceogutu001/student-registration](https://github.com/Aceogutu001/student-registration)
+- **Local XAMPP / Apache:** [http://localhost/student-registration/](http://localhost/student-registration/)
+- **Other devices on the same network:** `http://<your-computer's-LAN-IP>/student-registration/` (for example, `http://192.168.1.20/student-registration/`; Apache must be reachable through the firewall).
+
 ## Run with XAMPP / Apache
 
 1. Start **Apache** in the XAMPP Control Panel.
