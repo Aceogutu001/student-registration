@@ -1,6 +1,12 @@
 # Northstar student registration
 
-A responsive, accessible student application form built as a standalone HTML page. It uses client-side validation and has no external dependencies.
+A responsive, accessible student application form with no external dependencies.
+
+## Project files
+
+- `index.html` — registration form and client-side validation.
+- `style.css` — external stylesheet linked from the HTML `<head>`, including paragraph spacing.
+- `README.md` — project URLs and setup instructions.
 
 ## Student details
 
@@ -23,7 +29,7 @@ A responsive, accessible student application form built as a standalone HTML pag
    - Linux: `/opt/lampp/htdocs/student-registration/`
 3. Open [http://localhost/student-registration/](http://localhost/student-registration/) in your browser.
 
-You can also copy only `index.html` into `htdocs/student-registration/`.
+Copy both `index.html` and `style.css` into `htdocs/student-registration/` so Apache can load the stylesheet.
 
 ## Important
 
